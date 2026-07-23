@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "foodFamilies": [
+    {
+      "id": "soup",
+      "label": "국·탕"
+    },
+    {
+      "id": "stew",
+      "label": "찌개·찜·전골"
+    },
+    {
+      "id": "noodle",
+      "label": "면"
+    },
+    {
+      "id": "rice",
+      "label": "밥"
+    },
+    {
+      "id": "grilled",
+      "label": "구이"
+    },
+    {
+      "id": "fried",
+      "label": "튀김"
+    },
+    {
+      "id": "pancake",
+      "label": "전"
+    },
+    {
+      "id": "dumpling",
+      "label": "만두"
+    },
+    {
+      "id": "riceCake",
+      "label": "떡"
+    },
+    {
+      "id": "porridge",
+      "label": "죽"
+    },
+    {
+      "id": "meat",
+      "label": "고기 요리"
+    },
+    {
+      "id": "seafood",
+      "label": "해산물 요리"
+    },
+    {
+      "id": "vegetable",
+      "label": "채소 요리"
+    },
+    {
+      "id": "fermented",
+      "label": "발효 음식"
+    },
+    {
+      "id": "other",
+      "label": "기타"
+    }
+  ],
+  "tasteTags": [
+    {
+      "id": "spicy",
+      "label": "매콤함",
+      "emoji": "🌶️",
+      "reason": "강한 자극이 답답하거나 지루한 기분을 전환하는 데 도움을 줄 수 있어요.",
+      "occasions": [
+        "스트레스를 많이 받을 때",
+        "화가 날 때",
+        "기분 전환이 필요할 때"
+      ]
+    },
+    {
+      "id": "warmSoup",
+      "label": "따뜻한 국물",
+      "emoji": "🍲",
+      "reason": "따뜻한 온기와 국물이 편안하고 안정적인 느낌을 줄 수 있어요.",
+      "occasions": [
+        "피곤할 때",
+        "비 오거나 추운 날",
+        "위로받고 싶을 때"
+      ]
+    },
+    {
+      "id": "hearty",
+      "label": "든든함",
+      "emoji": "🍖",
+      "reason": "포만감을 오래 유지하고 필요한 에너지를 채우는 데 도움을 줄 수 있어요.",
+      "occasions": [
+        "배가 많이 고플 때",
+        "운동 후",
+        "공부나 일을 오래 했을 때"
+      ]
+    },
+    {
+      "id": "chewy",
+      "label": "쫄깃한 식감",
+      "emoji": "🍡",
+      "reason": "오래 씹는 재미와 식감이 식사의 만족감을 높여 줘요.",
+      "occasions": [
+        "심심할 때",
+        "입이 심심할 때",
+        "간식처럼 즐기고 싶을 때"
+      ]
+    },
+    {
+      "id": "crispy",
+      "label": "바삭함",
+      "emoji": "🍗",
+      "reason": "경쾌한 소리와 식감이 먹는 즐거움과 기분 전환을 더해 줘요.",
+      "occasions": [
+        "스트레스를 받을 때",
+        "기분을 전환하고 싶을 때",
+        "특별한 음식이 먹고 싶을 때"
+      ]
+    },
+    {
+      "id": "light",
+      "label": "담백함",
+      "emoji": "🥣",
+      "reason": "자극이 비교적 적어 편안하고 부담 없이 식사하기 좋아요.",
+      "occasions": [
+        "몸이 피곤할 때",
+        "속이 불편할 때",
+        "건강하게 식사하고 싶을 때"
+      ]
+    }
+  ],
+  "foods": [
+    {
+      "id": "yukhoe-bibimbap",
+      "name": "육회비빔밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "육회비빔밥은 밥과 나물에 생고기인 육회를 올려 비벼 먹는 음식이며 진주의 향토 음식으로도 알려져 있습니다."
+    },
+    {
+      "id": "gondre-pot-rice",
+      "name": "곤드레돌솥밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "곤드레밥은 말린 곤드레나물을 밥과 함께 지어 먹어 온 산간 지역의 향토 음식입니다."
+    },
+    {
+      "id": "anchovy-ssambap",
+      "name": "멸치쌈밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "멸치쌈밥은 멸치조림을 밥과 함께 잎채소에 싸 먹는 남해안 지역의 향토 음식입니다."
+    },
+    {
+      "id": "chungmu-gimbap",
+      "name": "충무김밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "충무김밥은 통영의 옛 지명인 충무에서 유래한 음식으로, 속 없는 김밥을 반찬과 곁들여 먹습니다."
+    },
+    {
+      "id": "dongnae-pajeon",
+      "name": "동래파전",
+      "foodFamily": "pancake",
+      "tasteTags": [
+        "crispy",
+        "hearty"
+      ],
+      "culturalNote": "동래파전은 부산 동래 지역에서 전해 온 향토 음식으로 파와 해산물을 넉넉히 넣어 부칩니다."
+    },
+    {
+      "id": "nakgopsae",
+      "name": "낙곱새",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "spicy",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "낙곱새는 낙지·곱창·새우를 매콤하게 끓여 먹는 부산 지역의 대표적인 음식입니다."
+    },
+    {
+      "id": "pork-rice-soup",
+      "name": "돼지국밥",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "돼지국밥은 돼지고기와 육수에 밥을 곁들이는 음식으로 부산·경남 지역을 대표하는 국밥으로 자리 잡았습니다."
+    },
+    {
+      "id": "bean-sprout-rice-soup",
+      "name": "콩나물국밥",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "콩나물국밥은 콩나물과 밥을 뜨거운 국물에 말아 먹는 서민적인 한 끼 음식입니다."
+    },
+    {
+      "id": "sugure-rice-soup",
+      "name": "수구레국밥",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "수구레국밥은 소가죽 안쪽 부위인 수구레를 넣어 끓이는 영남 지역의 향토 음식입니다."
+    },
+    {
+      "id": "oyster-rice-soup",
+      "name": "굴국밥",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "굴국밥은 굴과 밥을 따뜻한 국물에 담아 먹는 겨울철 별미입니다."
+    },
+    {
+      "id": "beef-rice-soup",
+      "name": "소고기국밥",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "소고기국밥은 소고기와 채소를 넣어 끓인 국물에 밥을 곁들이는 든든한 음식입니다."
+    },
+    {
+      "id": "kimchi-rice-soup",
+      "name": "김치국밥",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "spicy",
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "김치국밥은 김치와 밥을 함께 끓여 먹는 소박한 가정식이며 경상도에서는 갱시기라고도 부릅니다."
+    },
+    {
+      "id": "seonji-hangover-soup",
+      "name": "선지해장국",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "선지해장국은 선지와 채소를 넣어 푹 끓인 국물 음식입니다."
+    },
+    {
+      "id": "beef-gomtang",
+      "name": "한우양지곰탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "곰탕은 고기와 뼈를 오래 고아 만든 맑거나 뽀얀 국물 음식입니다."
+    },
+    {
+      "id": "galbitang",
+      "name": "갈비탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "갈비탕은 소갈비를 오래 끓여 맑고 깊은 국물을 내는 전통적인 탕 음식입니다."
+    },
+    {
+      "id": "chueotang",
+      "name": "추어탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "추어탕은 미꾸라지를 푹 끓여 먹는 전통적인 보양 음식입니다."
+    },
+    {
+      "id": "gamjatang",
+      "name": "감자탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "spicy",
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "감자탕은 돼지 등뼈와 채소를 푹 끓여 함께 나누어 먹는 탕 음식입니다."
+    },
+    {
+      "id": "bokguk",
+      "name": "복국",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "light"
+      ],
+      "culturalNote": "복국은 복어를 맑게 끓인 국물 음식으로 부산·경남 지역에서 즐겨 먹습니다."
+    },
+    {
+      "id": "fish-soup",
+      "name": "어탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "어탕은 민물고기 등을 푹 끓여 만든 향토 국물 음식입니다."
+    },
+    {
+      "id": "maeuntang",
+      "name": "매운탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "spicy",
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "매운탕은 생선과 채소를 매콤한 양념에 끓여 먹는 국물 음식입니다."
+    },
+    {
+      "id": "eel-soup",
+      "name": "장어탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "장어탕은 장어와 채소를 푹 끓여 먹는 남부 지역의 보양 음식입니다."
+    },
+    {
+      "id": "pollock-soup",
+      "name": "명태탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "spicy",
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "명태탕은 명태와 채소를 넣어 시원하게 끓이는 생선 탕 음식입니다."
+    },
+    {
+      "id": "samgyetang",
+      "name": "삼계탕",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "삼계탕은 어린 닭에 찹쌀과 인삼 등을 넣어 끓이는 대표적인 여름 보양 음식입니다."
+    },
+    {
+      "id": "otdak",
+      "name": "옻닭",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "옻닭은 닭과 옻나무를 함께 끓이는 보양 음식이며 옻 알레르기가 있다면 섭취에 각별한 주의가 필요합니다."
+    },
+    {
+      "id": "baeksuk",
+      "name": "백숙",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "백숙은 닭이나 오리를 양념을 많이 하지 않고 물에 푹 삶아 먹는 전통 조리법의 음식입니다."
+    },
+    {
+      "id": "haejangguk",
+      "name": "해장국",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "해장국은 고기와 채소 등을 넣어 끓인 뜨거운 국물 음식의 한 갈래입니다."
+    },
+    {
+      "id": "gukbap",
+      "name": "국밥",
+      "foodFamily": "soup",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "국밥은 국에 밥을 말거나 함께 내어 빠르고 든든하게 먹어 온 생활 음식입니다."
+    },
+    {
+      "id": "agu-jjim",
+      "name": "아구찜",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "spicy",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "아구찜은 아귀와 콩나물을 매콤하게 쪄 내는 음식으로 마산 지역의 대표 향토 음식으로 알려져 있습니다."
+    },
+    {
+      "id": "pollock-jjim",
+      "name": "명태찜",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "spicy",
+        "hearty"
+      ],
+      "culturalNote": "명태찜은 명태에 양념을 더해 자작하게 쪄 내는 생선 음식입니다."
+    },
+    {
+      "id": "kodari-jjim",
+      "name": "코다리찜",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "spicy",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "코다리찜은 반건조 명태인 코다리를 양념과 함께 조려 내는 음식입니다."
+    },
+    {
+      "id": "hwangtae-jjim",
+      "name": "황태찜",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "spicy",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "황태찜은 말린 명태인 황태에 양념을 더해 촉촉하게 쪄 내는 음식입니다."
+    },
+    {
+      "id": "galbi-jjim",
+      "name": "갈비찜",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "갈비찜은 갈비를 간장 양념과 채소에 부드럽게 익혀 내는 잔치 음식입니다."
+    },
+    {
+      "id": "dak-jjim",
+      "name": "닭찜",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "spicy",
+        "hearty"
+      ],
+      "culturalNote": "닭찜은 닭과 채소를 양념에 푹 익혀 함께 먹는 음식입니다."
+    },
+    {
+      "id": "doenjang-jjigae",
+      "name": "된장찌개",
+      "foodFamily": "fermented",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "된장찌개는 콩을 발효한 된장을 풀어 채소와 두부 등을 끓이는 대표적인 가정 음식입니다."
+    },
+    {
+      "id": "cheonggukjang",
+      "name": "청국장",
+      "foodFamily": "fermented",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "청국장은 짧게 발효한 콩으로 끓이는 찌개이자 오랫동안 이어진 발효 음식입니다."
+    },
+    {
+      "id": "sundubu",
+      "name": "순두부찌개",
+      "foodFamily": "stew",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "순두부찌개는 부드러운 순두부를 국물과 함께 끓여 먹는 음식입니다."
+    },
+    {
+      "id": "kalguksu",
+      "name": "칼국수",
+      "foodFamily": "noodle",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "칼국수는 밀가루 반죽을 칼로 썰어 국물에 삶아 먹는 서민적인 면 음식입니다."
+    },
+    {
+      "id": "milmyeon",
+      "name": "밀면",
+      "foodFamily": "noodle",
+      "tasteTags": [
+        "chewy",
+        "light"
+      ],
+      "culturalNote": "밀면은 밀가루 면을 차가운 육수나 양념에 먹는 부산의 대표적인 향토 음식입니다."
+    },
+    {
+      "id": "naengmyeon",
+      "name": "냉면",
+      "foodFamily": "noodle",
+      "tasteTags": [
+        "chewy",
+        "light"
+      ],
+      "culturalNote": "냉면은 메밀이나 전분으로 만든 면을 찬 육수 또는 양념에 먹는 전통 면 음식입니다."
+    },
+    {
+      "id": "sujebi",
+      "name": "수제비",
+      "foodFamily": "noodle",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "수제비는 밀가루 반죽을 손으로 떼어 국물에 익혀 먹는 소박한 가정 음식입니다."
+    },
+    {
+      "id": "chonguksu",
+      "name": "촌국수",
+      "foodFamily": "noodle",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "촌국수는 소박한 국물과 고명을 곁들여 먹는 지역식 국수의 한 갈래입니다."
+    },
+    {
+      "id": "guksu",
+      "name": "국수",
+      "foodFamily": "noodle",
+      "tasteTags": [
+        "warmSoup",
+        "hearty"
+      ],
+      "culturalNote": "국수는 잔치와 일상에서 폭넓게 먹어 온 대표적인 면 음식입니다."
+    },
+    {
+      "id": "dolsotbap",
+      "name": "돌솥밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "돌솥밥은 뜨거운 돌솥에 밥을 지어 누룽지까지 즐기는 밥상 음식입니다."
+    },
+    {
+      "id": "boribap",
+      "name": "보리밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "보리밥은 쌀에 보리를 섞거나 보리로 지어 나물과 함께 먹어 온 생활 음식입니다."
+    },
+    {
+      "id": "bibimbap",
+      "name": "비빔밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "비빔밥은 밥에 여러 나물과 고명을 올려 장과 함께 비벼 먹는 대표적인 한식입니다."
+    },
+    {
+      "id": "ssambap",
+      "name": "쌈밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "쌈밥은 밥과 반찬을 잎채소에 싸 장과 함께 먹는 한식의 식사 방식입니다."
+    },
+    {
+      "id": "gimbap",
+      "name": "김밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty"
+      ],
+      "culturalNote": "김밥은 밥과 여러 재료를 김에 말아 간편하게 먹는 대중적인 음식입니다."
+    },
+    {
+      "id": "baekban",
+      "name": "가정식 백반",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "백반은 밥과 국, 여러 반찬을 한 상에 차려 내는 일상적인 한식 상차림입니다."
+    },
+    {
+      "id": "chalbap",
+      "name": "찰밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "찰밥은 찹쌀과 잡곡 등을 섞어 찰지게 지은 밥입니다."
+    },
+    {
+      "id": "jjukkumi-deopbap",
+      "name": "주꾸미덮밥",
+      "foodFamily": "rice",
+      "tasteTags": [
+        "spicy",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "주꾸미덮밥은 매콤하게 볶은 주꾸미를 밥 위에 올려 먹는 음식입니다."
+    },
+    {
+      "id": "charcoal-bulgogi",
+      "name": "석쇠불고기",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "석쇠불고기는 양념한 고기를 석쇠에 구워 불향을 더한 음식입니다."
+    },
+    {
+      "id": "duck-bulgogi",
+      "name": "오리불고기",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "오리불고기는 얇게 손질한 오리고기를 양념해 볶거나 구워 먹는 음식입니다."
+    },
+    {
+      "id": "bulgogi",
+      "name": "불고기",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "불고기는 얇게 썬 고기를 양념해 굽는 대표적인 한식 고기 요리입니다."
+    },
+    {
+      "id": "jumulleok",
+      "name": "주물럭",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "spicy",
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "주물럭은 고기를 양념에 주물러 재운 뒤 볶거나 구워 먹는 음식입니다."
+    },
+    {
+      "id": "samgyeopsal",
+      "name": "삼겹살구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "삼겹살구이는 돼지 삼겹살을 불판에 구워 여러 쌈과 곁들이는 대중적인 음식입니다."
+    },
+    {
+      "id": "ogyeopsal",
+      "name": "오겹살구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "오겹살구이는 돼지고기 오겹살을 불판에 구워 먹는 음식입니다."
+    },
+    {
+      "id": "galbi-gui",
+      "name": "갈비구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "갈비구이는 갈비를 양념하거나 그대로 불에 구워 먹는 대표적인 고기 음식입니다."
+    },
+    {
+      "id": "makchang-gui",
+      "name": "막창구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "막창구이는 소나 돼지의 막창을 손질해 불판에 구워 먹는 음식입니다."
+    },
+    {
+      "id": "deungalbi-gui",
+      "name": "등갈비구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "등갈비구이는 돼지 등갈비를 양념해 굽거나 익혀 먹는 음식입니다."
+    },
+    {
+      "id": "fish-gui",
+      "name": "생선구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "생선구이는 손질한 생선을 소금 등으로 간해 구워 밥과 곁들이는 일상적인 반찬 음식입니다."
+    },
+    {
+      "id": "hairtail-gui",
+      "name": "갈치구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "갈치구이는 갈치를 토막 내어 노릇하게 구워 먹는 해안 지역의 친숙한 생선 음식입니다."
+    },
+    {
+      "id": "eel-gui",
+      "name": "장어구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "장어구이는 장어를 손질해 양념하거나 소금 간으로 구워 먹는 보양 음식입니다."
+    },
+    {
+      "id": "shellfish-gui",
+      "name": "조개구이",
+      "foodFamily": "grilled",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "조개구이는 여러 조개를 껍데기째 불에 익혀 먹는 해안 지역의 음식입니다."
+    },
+    {
+      "id": "pajeon",
+      "name": "파전",
+      "foodFamily": "pancake",
+      "tasteTags": [
+        "crispy",
+        "hearty"
+      ],
+      "culturalNote": "파전은 파를 중심으로 여러 재료를 반죽과 함께 부쳐 먹는 전통적인 전 음식입니다."
+    },
+    {
+      "id": "yukjeon",
+      "name": "육전",
+      "foodFamily": "pancake",
+      "tasteTags": [
+        "crispy",
+        "hearty"
+      ],
+      "culturalNote": "육전은 얇게 썬 고기에 달걀옷을 입혀 지지는 전 음식입니다."
+    },
+    {
+      "id": "modeumjeon",
+      "name": "모듬전",
+      "foodFamily": "pancake",
+      "tasteTags": [
+        "crispy",
+        "hearty"
+      ],
+      "culturalNote": "모듬전은 여러 재료로 만든 전을 한데 차려 나누어 먹는 음식입니다."
+    },
+    {
+      "id": "mandu",
+      "name": "만두",
+      "foodFamily": "dumpling",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "만두는 밀가루 피에 고기와 채소 등의 소를 넣어 빚고 찌거나 삶아 먹는 음식입니다."
+    },
+    {
+      "id": "abalone-porridge",
+      "name": "전복죽",
+      "foodFamily": "porridge",
+      "tasteTags": [
+        "warmSoup",
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "전복죽은 쌀과 전복을 오래 끓여 부드럽게 먹는 해안 지역의 보양 음식입니다."
+    },
+    {
+      "id": "jokbal",
+      "name": "족발",
+      "foodFamily": "meat",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "족발은 돼지 족을 간장 양념 등에 오래 삶아 얇게 썰어 먹는 음식입니다."
+    },
+    {
+      "id": "bossam",
+      "name": "보쌈",
+      "foodFamily": "meat",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "보쌈은 삶은 돼지고기를 김치와 채소에 싸 먹는 음식입니다."
+    },
+    {
+      "id": "suyuk",
+      "name": "수육",
+      "foodFamily": "meat",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "수육은 고기를 물에 삶아 부드럽게 익힌 뒤 얇게 썰어 먹는 음식입니다."
+    },
+    {
+      "id": "yukhoe",
+      "name": "육회",
+      "foodFamily": "meat",
+      "tasteTags": [
+        "hearty",
+        "chewy",
+        "light"
+      ],
+      "culturalNote": "육회는 신선한 소고기를 가늘게 썰어 양념해 날로 먹는 음식입니다."
+    },
+    {
+      "id": "hoe",
+      "name": "생선회",
+      "foodFamily": "seafood",
+      "tasteTags": [
+        "chewy",
+        "light"
+      ],
+      "culturalNote": "생선회는 신선한 생선을 얇게 썰어 장과 채소를 곁들여 먹는 해안 지역의 대표 음식입니다."
+    },
+    {
+      "id": "mulhoe",
+      "name": "물회",
+      "foodFamily": "seafood",
+      "tasteTags": [
+        "spicy",
+        "chewy",
+        "light"
+      ],
+      "culturalNote": "물회는 생선회와 채소를 차갑고 새콤매콤한 국물에 말아 먹는 해안 지역 음식입니다."
+    },
+    {
+      "id": "cockle-dish",
+      "name": "꼬막요리",
+      "foodFamily": "seafood",
+      "tasteTags": [
+        "hearty",
+        "chewy",
+        "light"
+      ],
+      "culturalNote": "꼬막요리는 삶은 꼬막을 양념하거나 밥과 곁들여 먹는 남해안 지역의 음식입니다."
+    },
+    {
+      "id": "bori-gulbi",
+      "name": "보리굴비",
+      "foodFamily": "seafood",
+      "tasteTags": [
+        "hearty",
+        "chewy"
+      ],
+      "culturalNote": "보리굴비는 말린 조기를 보리 속에 보관해 숙성하던 방식에서 이름이 전해진 음식입니다."
+    },
+    {
+      "id": "mushroom-dish",
+      "name": "버섯요리",
+      "foodFamily": "vegetable",
+      "tasteTags": [
+        "hearty",
+        "light"
+      ],
+      "culturalNote": "버섯요리는 지역에서 나는 다양한 버섯을 볶거나 끓여 맛과 향을 살린 음식입니다."
+    }
+  ]
+}

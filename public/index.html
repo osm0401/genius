@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf8f3" />
+    <meta
+      name="description"
+      content="오늘 기분에 어울리는 지역 한식과 식당을 추천받아 보세요."
+    />
+    <title>WEMEMBER — 오늘의 지역 한식</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./data/embedded-data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="app-main" id="appMain">
+        <section class="view is-active" id="moodView" data-view="mood" aria-labelledby="moodTitle">
+          <header class="brand-header">
+            <div class="wordmark" data-app-name>WEMEMBER</div>
+            <svg class="knot-mark" viewBox="0 0 118 36" aria-hidden="true">
+              <path d="M2 31h34c15 0 15-11 4-11-12 0-12 11 0 11 12 0 12-20 0-20-11 0-11 10 0 10 13 0 13-17 2-17-8 0-8 9 0 9h74" />
+            </svg>
+          </header>
+
+          <div class="stitched-divider" aria-hidden="true">
+            <span></span>
+          </div>
+
+          <h1 id="moodTitle">오늘 마음은 어떠세요?</h1>
+          <form class="mood-form" id="moodForm" novalidate>
+            <label class="sr-only" for="moodInput">기분을 자유롭게 적어주세요</label>
+            <div class="textarea-wrap">
+              <textarea
+                id="moodInput"
+                name="mood"
+                minlength="2"
+                maxlength="300"
+                rows="5"
+                placeholder="기분을 자유롭게 적어주세요"
+                aria-describedby="moodHelp moodError"
+              ></textarea>
+              <span class="char-count" id="moodCount">0/300</span>
+            </div>
+            <p class="sr-only" id="moodHelp">기분을 2자 이상 300자 이하로 적어 주세요.</p>
+            <p class="form-error" id="moodError" role="alert"></p>
+            <button class="primary-button" id="recommendButton" type="submit">
+              <span>한 끼 추천받기</span>
+              <span class="button-loader" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="inline-status" id="moodStatus" role="status" aria-live="polite"></div>
+
+          <article class="recommendation-result reveal" id="recommendationResult" hidden>
+            <figure class="food-media">
+              <img
+                id="recommendationImage"
+                src="./assets/food-soup.png"
+                data-food-asset="food-soup.png"
+                alt=""
+              />
+              <figcaption>대표 음식 예시 이미지</figcaption>
+            </figure>
+
+            <div class="food-heading-row">
+              <div>
+                <p class="eyeline" id="recommendationRegion"></p>
+                <h2 id="recommendationFood">추천 음식</h2>
+              </div>
+              <span class="distance-value" id="recommendationDistance"></span>
+            </div>
+
+            <div class="taste-chips" id="recommendationTags"></div>
+            <p class="recommendation-reason" id="recommendationReason"></p>
+
+            <dl class="detail-grid">
+              <div>
+                <dt>지역 이야기</dt>
+                <dd id="recommendationHistory">정보 없음</dd>
+              </div>
+              <div>
+                <dt>가격</dt>
+                <dd id="recommendationPrice">정보 없음</dd>
+              </div>
+              <div class="detail-grid-wide">
+                <dt>알레르기</dt>
+                <dd id="recommendationAllergy">알레르기 정보는 매장에 확인해 주세요.</dd>
+              </div>
+            </dl>
+
+            <div class="restaurant-highlight">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <div>
+                <strong id="recommendationRestaurant"></strong>
+                <span id="recommendationAddress"></span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <a class="outline-button is-green" id="recommendationMap" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                네이버 지도
+              </a>
+              <button class="outline-button is-orange" id="differentFoodButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4v6h6M20 20v-6h-6M6.5 18A8 8 0 0 0 20 12M17.5 6A8 8 0 0 0 4 12" />
+                </svg>
+                다른 계열 음식
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="randomView" data-view="random" aria-labelledby="randomTitle" hidden>
+          <header class="section-header">
+            <svg class="mini-knot" viewBox="0 0 42 42" aria-hidden="true">
+              <path d="M21 5c9 0 9 9 0 9s-9-9 0-9Zm0 9c9 0 9 9 0 9s-9-9 0-9Zm0 9c9 0 9 9 0 9s-9-9 0-9Z" />
+            </svg>
+            <h1 id="randomTitle">오늘은 뭘 먹을까?</h1>
+            <p>고민은 잠깐, 맛있는 우연을 만나보세요.</p>
+          </header>
+
+          <div class="random-reel" id="randomReel" aria-live="polite">
+            <span class="reel-item is-before" id="reelBefore">칼국수</span>
+            <strong class="reel-item is-current" id="reelCurrent">비빔밥</strong>
+            <span class="reel-item is-after" id="reelAfter">떡볶이</span>
+          </div>
+
+          <button class="primary-button" id="randomButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 3h5v5M4 20l6-6M21 3l-7 7M16 21h5v-5M14 14l7 7M4 4l6 6" />
+            </svg>
+            <span>랜덤 찾기</span>
+          </button>
+
+          <article class="random-result reveal" id="randomResult" hidden>
+            <div class="random-restaurant-top">
+              <img
+                id="randomImage"
+                src="./assets/food-rice.png"
+                data-food-asset="food-rice.png"
+                alt=""
+              />
+              <div>
+                <span class="example-label">대표 음식 예시</span>
+                <h2 id="randomRestaurant"></h2>
+                <p id="randomFood"></p>
+                <span id="randomDistance"></span>
+              </div>
+            </div>
+            <p class="random-description" id="randomDescription"></p>
+            <dl class="info-list">
+              <div><dt>주소</dt><dd id="randomAddress"></dd></div>
+              <div><dt>전화번호</dt><dd>정보 없음</dd></div>
+              <div><dt>영업시간</dt><dd>정보 없음</dd></div>
+              <div><dt>가격대</dt><dd>정보 없음</dd></div>
+            </dl>
+            <a class="outline-button is-green is-full" id="randomMap" target="_blank" rel="noreferrer">
+              네이버 지도에서 보기
+            </a>
+          </article>
+        </section>
+
+        <section class="view" id="searchView" data-view="search" aria-labelledby="searchTitle" hidden>
+          <header class="section-header is-left">
+            <div class="section-title-line">
+              <h1 id="searchTitle">가까운 식당 찾기</h1>
+              <svg viewBox="0 0 92 26" aria-hidden="true">
+                <path d="M1 13h31c7 0 7-8 0-8s-7 8 0 8 7 8 0 8-7-8 0-8h59" />
+              </svg>
+            </div>
+          </header>
+
+          <label class="search-field" for="restaurantSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input
+              id="restaurantSearch"
+              type="search"
+              placeholder="음식이나 식당을 검색해보세요"
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="filters" aria-label="식당 필터">
+            <button class="filter-button" id="distanceFilter" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              거리순
+            </button>
+            <button class="filter-button" type="button" disabled title="영업시간 데이터 준비 중">
+              <span class="status-dot"></span>영업 중
+            </button>
+            <button class="filter-button" type="button" disabled title="가격 데이터 준비 중">₩ 가격</button>
+            <label class="filter-select">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6.5 9 3l6 3.5L21 3v14.5L15 21l-6-3.5L3 21Z" />
+                <path d="M9 3v14.5M15 6.5V21" />
+              </svg>
+              <select id="regionFilter" aria-label="지역 선택">
+                <option value="">지역</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="search-meta">
+            <span id="searchCount">식당을 불러오는 중이에요.</span>
+            <span id="distanceNotice"></span>
+          </div>
+          <div class="restaurant-list" id="restaurantList"></div>
+          <button class="load-more-button" id="loadMoreButton" type="button" hidden>더 보기</button>
+        </section>
+
+        <section class="view" id="profileView" data-view="profile" aria-labelledby="profileTitle" hidden>
+          <header class="profile-hero">
+            <div>
+              <h1 id="profileTitle">내 정보</h1>
+              <svg viewBox="0 0 140 24" aria-hidden="true">
+                <path d="M1 12h42c8 0 8-9 0-9s-8 9 0 9 8 9 0 9-8-9 0-9h96" />
+              </svg>
+            </div>
+            <img
+              src="./assets/food-rice.png"
+              data-food-asset="food-rice.png"
+              alt=""
+            />
+          </header>
+
+          <section class="profile-section" aria-labelledby="locationHeading">
+            <h2 id="locationHeading">위치 정보</h2>
+            <div class="location-card">
+              <div class="location-status-row">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <div>
+                  <span>위치 권한</span>
+                  <strong id="permissionStatus">아직 요청하지 않음</strong>
+                </div>
+              </div>
+              <div class="current-region-row">
+                <div>
+                  <span>현재 지역</span>
+                  <strong id="currentRegion">위치 확인 전</strong>
+                </div>
+                <button class="outline-button is-orange" id="requestLocationButton" type="button">
+                  위치 권한 다시 설정
+                </button>
+              </div>
+            </div>
+            <p class="privacy-note">위치는 가까운 식당을 찾을 때만 기기 안에서 사용해요.</p>
+          </section>
+
+          <section class="profile-section" aria-labelledby="otherHeading">
+            <h2 id="otherHeading">기타</h2>
+            <p class="coming-note">계정 기능은 추후 제공 예정입니다.</p>
+            <button class="merchant-button" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10v10h16V10M3 4h18l-1 6H4Z" />
+                <path d="M8 20v-6h8v6" />
+              </svg>
+              <span>
+                <strong>입점 신청</strong>
+                <small>추후 제공 예정</small>
+              </span>
+              <svg class="lock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+            </button>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="주요 메뉴">
+        <button class="nav-item is-active" type="button" data-target="mood" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8.5 14.5c2.1 2 4.9 2 7 0M9 9.5h.01M15 9.5h.01" />
+          </svg>
+          <span>기분추천</span>
+        </button>
+        <button class="nav-item" type="button" data-target="random">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 2 8 4.5v11L12 22l-8-4.5v-11Z" />
+            <circle cx="9" cy="8" r=".7" />
+            <circle cx="15" cy="8" r=".7" />
+            <circle cx="9" cy="16" r=".7" />
+            <circle cx="15" cy="16" r=".7" />
+            <circle cx="12" cy="12" r=".7" />
+          </svg>
+          <span>랜덤</span>
+        </button>
+        <button class="nav-item" type="button" data-target="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m20 20-4.8-4.8" />
+          </svg>
+          <span>식당검색</span>
+        </button>
+        <button class="nav-item" type="button" data-target="profile">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 22a8 8 0 0 1 16 0" />
+          </svg>
+          <span>내정보</span>
+        </button>
+      </nav>
+    </div>
+
+    <dialog class="restaurant-dialog" id="restaurantDialog">
+      <div class="dialog-handle" aria-hidden="true"></div>
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

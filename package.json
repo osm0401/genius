@@ -1,0 +1,18 @@
+{
+  "name": "wemember-mobile-food",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "기분에 맞는 지역 한식과 식당을 추천하는 모바일 웹앱",
+  "scripts": {
+    "prepare:data": "node scripts/prepare-data.mjs",
+    "geocode:data": "node scripts/geocode-restaurants.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "start": "node server.js",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check server.js && node --check public/app.js && node --check api/recommend.js && node --check lib/recommendation.mjs && node --check scripts/prepare-data.mjs && node --check scripts/geocode-restaurants.mjs && node --check scripts/build-standalone.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
