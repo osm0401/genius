@@ -25,6 +25,15 @@ test("Streamlit Cloud entrypoint uses native widgets and bundled public data", a
   assert.match(core, /"foods\.json"/u);
 });
 
+test("Streamlit canvas keeps a light background through the full viewport", async () => {
+  const app = await readProjectFile("streamlit_app.py");
+
+  assert.match(app, /color-scheme:\s*light/u);
+  assert.match(app, /background-color:\s*var\(--wm-paper\)\s*!important/u);
+  assert.match(app, /\.stApp\s*\{[\s\S]*?min-height:\s*100dvh/u);
+  assert.doesNotMatch(app, /background:\s*#e8e3dc/u);
+});
+
 test("Groq recommendation stays server-side and uses strict allowlisted output", async () => {
   const core = await readProjectFile("streamlit_core.py");
 

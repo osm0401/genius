@@ -42,12 +42,30 @@ html, body, [class*="css"] {
 
 html,
 body,
+#root,
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+  min-height: 100%;
+  color-scheme: light;
+  background-color: var(--wm-paper) !important;
+}
+
+html,
+body,
+#root,
+.stApp {
+  min-height: 100dvh;
+}
+
+html,
+body,
 [data-testid="stAppViewContainer"] {
   scroll-padding-bottom: 7.5rem;
 }
 
 [data-testid="stAppViewContainer"] {
-  background: #e8e3dc;
+  background: var(--wm-paper);
 }
 
 [data-testid="stMain"] .block-container {
