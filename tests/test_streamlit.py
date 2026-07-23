@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.parse import unquote
 
 from streamlit.testing.v1 import AppTest
 
@@ -61,6 +62,21 @@ class StreamlitCoreTests(unittest.TestCase):
                 )
             )
         )
+
+    def test_naver_map_url_searches_only_the_address(self) -> None:
+        url = core.naver_map_url(
+            {
+                "name": "테스트 식당",
+                "address": "경상남도 합천군 문화로 29",
+            }
+        )
+        decoded_url = unquote(url)
+
+        self.assertEqual(
+            decoded_url,
+            "https://map.naver.com/p/search/경상남도 합천군 문화로 29",
+        )
+        self.assertNotIn("테스트 식당", decoded_url)
 
     def test_groq_request_uses_mood_and_strict_allowlisted_schema(self) -> None:
         captured: dict[str, object] = {}

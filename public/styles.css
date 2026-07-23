@@ -439,36 +439,6 @@ textarea:focus {
   }
 }
 
-.food-media {
-  position: relative;
-  margin: 0 0 19px;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: #ece3d9;
-}
-
-.food-media img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.food-media figcaption,
-.example-label {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.food-media figcaption {
-  position: absolute;
-  right: 9px;
-  bottom: 9px;
-  padding: 4px 7px;
-  border-radius: 6px;
-  background: rgba(255, 253, 249, 0.9);
-  backdrop-filter: blur(4px);
-}
-
 .food-heading-row {
   display: flex;
   align-items: flex-end;
@@ -754,17 +724,7 @@ textarea:focus {
 }
 
 .random-restaurant-top {
-  display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  gap: 15px;
-  align-items: center;
-}
-
-.random-restaurant-top img {
-  width: 116px;
-  aspect-ratio: 1;
-  border-radius: 14px;
-  object-fit: cover;
+  display: block;
 }
 
 .random-restaurant-top h2 {
@@ -969,11 +929,11 @@ textarea:focus {
 .restaurant-row {
   position: relative;
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 20px;
+  grid-template-columns: minmax(0, 1fr) 20px;
   gap: 14px;
   align-items: center;
   width: 100%;
-  min-height: 142px;
+  min-height: 116px;
   padding: 20px 2px;
   cursor: pointer;
   border-bottom: 1px solid var(--line);
@@ -997,13 +957,6 @@ textarea:focus {
 .restaurant-row:hover::before,
 .restaurant-row:focus-visible::before {
   background: var(--orange);
-}
-
-.restaurant-row img {
-  width: 100px;
-  aspect-ratio: 1;
-  border-radius: 13px;
-  object-fit: cover;
 }
 
 .restaurant-row-content {
@@ -1341,14 +1294,6 @@ textarea:focus {
   stroke-linecap: round;
 }
 
-.dialog-food-image {
-  width: 100%;
-  margin: 22px 0 17px;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  object-fit: cover;
-}
-
 .dialog-description {
   color: #504841;
   font-size: 14px;
@@ -1400,20 +1345,8 @@ textarea:focus {
   }
 
   .restaurant-row {
-    grid-template-columns: 84px minmax(0, 1fr) 16px;
+    grid-template-columns: minmax(0, 1fr) 16px;
     gap: 10px;
-  }
-
-  .restaurant-row img {
-    width: 84px;
-  }
-
-  .random-restaurant-top {
-    grid-template-columns: 96px minmax(0, 1fr);
-  }
-
-  .random-restaurant-top img {
-    width: 96px;
   }
 
   .current-region-row {

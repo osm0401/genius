@@ -36,24 +36,6 @@ function assetPath(fileName) {
   return window.WEMEMBER_ASSETS?.[fileName] || `./assets/${fileName}`;
 }
 
-const FAMILY_IMAGE = Object.freeze({
-  soup: assetPath("food-soup.png"),
-  stew: assetPath("food-stew.png"),
-  porridge: assetPath("food-soup.png"),
-  rice: assetPath("food-rice.png"),
-  noodle: assetPath("food-noodle.png"),
-  vegetable: assetPath("food-rice.png"),
-  fermented: assetPath("food-rice.png"),
-  pancake: assetPath("food-jeon.png"),
-  fried: assetPath("food-fried.png"),
-  dumpling: assetPath("food-dumpling.png"),
-  riceCake: assetPath("food-ricecake.png"),
-  grilled: assetPath("food-meat.png"),
-  meat: assetPath("food-meat.png"),
-  seafood: assetPath("food-jeon.png"),
-  other: assetPath("food-rice.png")
-});
-
 const state = {
   restaurants: [],
   foods: [],
@@ -112,7 +94,6 @@ function cacheElements() {
     "moodStatus",
     "recommendButton",
     "recommendationResult",
-    "recommendationImage",
     "recommendationRegion",
     "recommendationFood",
     "recommendationDistance",
@@ -131,7 +112,6 @@ function cacheElements() {
     "reelAfter",
     "randomButton",
     "randomResult",
-    "randomImage",
     "randomRestaurant",
     "randomFood",
     "randomDistance",
@@ -477,8 +457,6 @@ function renderRecommendation(restaurant, profile) {
   const distance = distanceToRestaurant(restaurant);
   const tags = mergeTags(profile.tasteTags, restaurant.tasteTags).slice(0, 3);
 
-  elements.recommendationImage.src = imageForRestaurant(restaurant);
-  elements.recommendationImage.alt = `${restaurant.representativeFood} 대표 음식 예시`;
   elements.recommendationRegion.textContent = restaurant.region || "지역 한식";
   elements.recommendationFood.textContent =
     restaurant.representativeFood || FAMILY_LABELS[restaurant.foodFamily] || "지역 한식";
@@ -602,8 +580,6 @@ function setReelValues(before, current, after) {
 
 function renderRandomResult(restaurant) {
   const distance = distanceToRestaurant(restaurant);
-  elements.randomImage.src = imageForRestaurant(restaurant);
-  elements.randomImage.alt = `${restaurant.representativeFood} 대표 음식 예시`;
   elements.randomRestaurant.textContent = restaurant.name;
   elements.randomFood.textContent = restaurant.representativeFood;
   elements.randomDistance.textContent = Number.isFinite(distance)
@@ -734,13 +710,6 @@ function createRestaurantRow(restaurant, distance) {
   button.type = "button";
   button.addEventListener("click", () => openRestaurantDialog(restaurant));
 
-  const image = document.createElement("img");
-  image.src = imageForRestaurant(restaurant);
-  image.alt = restaurant.representativeFood
-    ? `${restaurant.representativeFood} 대표 음식 예시`
-    : "지역 음식 예시";
-  image.loading = "lazy";
-
   const content = document.createElement("div");
   content.className = "restaurant-row-content";
   const heading = document.createElement("h2");
@@ -767,7 +736,7 @@ function createRestaurantRow(restaurant, distance) {
   const chevron = createSvg("chevron", [
     ["path", { d: "m9 5 7 7-7 7" }]
   ]);
-  button.append(image, content, chevron);
+  button.append(content, chevron);
   return button;
 }
 
@@ -883,17 +852,6 @@ function openRestaurantDialog(restaurant) {
   const distance = distanceToRestaurant(restaurant);
   const wrapper = document.createElement("div");
 
-  const image = document.createElement("img");
-  image.className = "dialog-food-image";
-  image.src = imageForRestaurant(restaurant);
-  image.alt = restaurant.representativeFood
-    ? `${restaurant.representativeFood} 대표 음식 예시`
-    : "지역 음식 예시";
-
-  const label = document.createElement("span");
-  label.className = "example-label";
-  label.textContent = "대표 음식 예시 이미지";
-
   const title = document.createElement("h2");
   title.textContent = restaurant.name;
   const food = document.createElement("p");
@@ -937,7 +895,7 @@ function openRestaurantDialog(restaurant) {
   mapLink.rel = "noreferrer";
   mapLink.textContent = "네이버 지도에서 보기";
 
-  wrapper.append(image, label, title, food, description, info, mapLink);
+  wrapper.append(title, food, description, info, mapLink);
   elements.dialogContent.replaceChildren(wrapper);
   elements.restaurantDialog.showModal();
 }
@@ -960,10 +918,6 @@ function uniqueFoodNames() {
         .filter(Boolean)
     )
   ];
-}
-
-function imageForRestaurant(restaurant) {
-  return FAMILY_IMAGE[restaurant.foodFamily] || FAMILY_IMAGE.other;
 }
 
 function mergeTags(...tagGroups) {
@@ -1016,7 +970,7 @@ function normalizeSearch(value) {
 }
 
 function createNaverMapUrl(restaurant) {
-  const query = encodeURIComponent(`${restaurant.name} ${restaurant.address}`);
+  const query = encodeURIComponent(String(restaurant.address || "").trim());
   return `https://map.naver.com/p/search/${query}`;
 }
 

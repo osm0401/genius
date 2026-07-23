@@ -498,8 +498,6 @@ def render_mood_result(
     if not isinstance(restaurant, Mapping) or not isinstance(profile, Mapping):
         return
 
-    family = restaurant.get("foodFamily")
-    image_path = core.image_path_for_family(family)
     source = profile.get("source")
     source_text = (
         "Groq AI가 입력한 기분을 바탕으로 추천했어요."
@@ -508,11 +506,6 @@ def render_mood_result(
     )
 
     with st.container(border=True):
-        st.image(
-            str(image_path),
-            caption="대표 음식 예시 이미지",
-            width="stretch",
-        )
         st.markdown(
             (
                 f'<p class="wm-eyeline">{escaped(restaurant.get("region"), "지역 한식")}</p>'
@@ -686,11 +679,6 @@ def animate_random_reel(
 
 def render_random_result(restaurant: Mapping[str, Any]) -> None:
     with st.container(border=True):
-        st.image(
-            str(core.image_path_for_family(restaurant.get("foodFamily"))),
-            caption="대표 음식 예시 이미지",
-            width="stretch",
-        )
         st.markdown(
             (
                 f'<p class="wm-eyeline">{escaped(restaurant.get("region"), "지역 한식")}</p>'
@@ -777,11 +765,6 @@ def render_search_result(restaurant: Mapping[str, Any]) -> None:
         f"  ·  {restaurant.get('representativeFood') or '대표 음식 정보 없음'}"
     )
     with st.expander(label):
-        st.image(
-            str(core.image_path_for_family(restaurant.get("foodFamily"))),
-            caption="대표 음식 예시 이미지",
-            width="stretch",
-        )
         st.write(restaurant.get("description") or "식당 소개 정보가 없어요.")
         rows = (
             ("지역", restaurant.get("region")),
