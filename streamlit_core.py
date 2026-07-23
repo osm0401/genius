@@ -684,7 +684,7 @@ def image_path_for_family(family: Any) -> Path:
 
 
 def naver_map_url(restaurant: Mapping[str, Any]) -> str:
-    """Build a Naver Map search URL without sharing a user's location."""
+    """Build an address-only Naver Map search URL."""
 
-    query = f"{restaurant.get('name') or ''} {restaurant.get('address') or ''}".strip()
+    query = str(restaurant.get("address") or "").strip()
     return f"https://map.naver.com/p/search/{quote(query, safe='')}"

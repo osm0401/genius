@@ -1016,7 +1016,7 @@ function normalizeSearch(value) {
 }
 
 function createNaverMapUrl(restaurant) {
-  const query = encodeURIComponent(`${restaurant.name} ${restaurant.address}`);
+  const query = encodeURIComponent(String(restaurant.address || "").trim());
   return `https://map.naver.com/p/search/${query}`;
 }
 

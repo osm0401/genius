@@ -34,6 +34,24 @@ test("Streamlit canvas keeps a light background through the full viewport", asyn
   assert.doesNotMatch(app, /background:\s*#e8e3dc/u);
 });
 
+test("Naver Map links search by address without a restaurant name", async () => {
+  const [browserApp, core] = await Promise.all([
+    readProjectFile("public", "app.js"),
+    readProjectFile("streamlit_core.py"),
+  ]);
+
+  assert.match(
+    browserApp,
+    /encodeURIComponent\(String\(restaurant\.address \|\| ""\)\.trim\(\)\)/u,
+  );
+  assert.doesNotMatch(
+    browserApp,
+    /restaurant\.name\}\s+\$\{restaurant\.address/u,
+  );
+  assert.match(core, /query = str\(restaurant\.get\("address"\) or ""\)\.strip\(\)/u);
+  assert.doesNotMatch(core, /restaurant\.get\('name'\).*restaurant\.get\('address'\)/u);
+});
+
 test("Groq recommendation stays server-side and uses strict allowlisted output", async () => {
   const core = await readProjectFile("streamlit_core.py");
 
