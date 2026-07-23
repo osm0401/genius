@@ -52,6 +52,21 @@ test("Naver Map links search by address without a restaurant name", async () => 
   assert.doesNotMatch(core, /restaurant\.get\('name'\).*restaurant\.get\('address'\)/u);
 });
 
+test("recommendation and restaurant details do not render example food images", async () => {
+  const [streamlitApp, browserApp, browserIndex] = await Promise.all([
+    readProjectFile("streamlit_app.py"),
+    readProjectFile("public", "app.js"),
+    readProjectFile("public", "index.html"),
+  ]);
+
+  assert.doesNotMatch(streamlitApp, /st\.image\(/u);
+  assert.doesNotMatch(streamlitApp, /대표 음식 예시 이미지/u);
+  assert.doesNotMatch(browserApp, /imageForRestaurant|recommendationImage|randomImage/u);
+  assert.doesNotMatch(browserApp, /대표 음식 예시 이미지|대표 음식 예시/u);
+  assert.doesNotMatch(browserIndex, /id="recommendationImage"|id="randomImage"/u);
+  assert.doesNotMatch(browserIndex, /대표 음식 예시 이미지|대표 음식 예시/u);
+});
+
 test("Groq recommendation stays server-side and uses strict allowlisted output", async () => {
   const core = await readProjectFile("streamlit_core.py");
 

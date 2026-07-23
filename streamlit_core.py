@@ -18,7 +18,6 @@ from urllib.parse import quote
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PROJECT_ROOT / "public" / "data"
-ASSET_DIR = PROJECT_ROOT / "public" / "assets"
 
 TASTE_TAGS = (
     "spicy",
@@ -75,24 +74,6 @@ FAMILY_LABELS = {
     "vegetable": "나물·채소",
     "fermented": "발효 음식",
     "other": "지역 음식",
-}
-
-FAMILY_IMAGE_FILES = {
-    "soup": "food-soup.png",
-    "stew": "food-stew.png",
-    "porridge": "food-soup.png",
-    "rice": "food-rice.png",
-    "noodle": "food-noodle.png",
-    "vegetable": "food-rice.png",
-    "fermented": "food-rice.png",
-    "pancake": "food-jeon.png",
-    "fried": "food-fried.png",
-    "dumpling": "food-dumpling.png",
-    "riceCake": "food-ricecake.png",
-    "grilled": "food-meat.png",
-    "meat": "food-meat.png",
-    "seafood": "food-jeon.png",
-    "other": "food-rice.png",
 }
 
 DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b"
@@ -671,16 +652,6 @@ def regions_for(
             if restaurant.get("region")
         }
     )
-
-
-def image_path_for_family(family: Any) -> Path:
-    """Return a bundled representative image, with a safe generic fallback."""
-
-    file_name = FAMILY_IMAGE_FILES.get(str(family), FAMILY_IMAGE_FILES["other"])
-    path = ASSET_DIR / file_name
-    if path.is_file():
-        return path
-    return ASSET_DIR / FAMILY_IMAGE_FILES["other"]
 
 
 def naver_map_url(restaurant: Mapping[str, Any]) -> str:
